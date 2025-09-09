@@ -1,5 +1,6 @@
 import 'package:favorite_places/providers/user_places.dart';
 import 'package:favorite_places/widgets/image_input.dart';
+import 'package:favorite_places/widgets/location_input.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import  'dart:io';
@@ -20,7 +21,8 @@ class AddPlaceScreen extends ConsumerStatefulWidget {
       if (enteredTitle.isEmpty || _selectedImage==null){
         return;
       }
-ref.read(userPlacesProvider.notifier).addPlace(enteredTitle, _selectedImage!);
+ref.
+read(userPlacesProvider.notifier).addPlace(enteredTitle, _selectedImage!);
 Navigator.of(context).pop();
 
     }
@@ -50,6 +52,8 @@ Navigator.of(context).pop();
           ImageInput(onPickImage:(image){
             _selectedImage=image;
           }),
+          SizedBox(height: 10,),
+          LocationInput(),
           SizedBox(height: 16),
           ElevatedButton.icon(onPressed: _savePlace,
           icon: Icon(Icons.add),
